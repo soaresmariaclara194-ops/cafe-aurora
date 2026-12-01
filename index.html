@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Aurora | Experimente o extraordinário</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --marrom: #38251c;
+  --marrom-claro: #76513b;
+  --creme: #f7f1e8;
+  --dourado: #c69b60;
+  --texto: #3e3028;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--creme);
+  color: var(--texto);
+}
+
+header {
+  background: var(--marrom);
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: #e6c493;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--dourado); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  background:
+    linear-gradient(90deg, rgba(35,22,15,.90), rgba(35,22,15,.25)),
+    url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color: white;
+}
+
+.hero-content { max-width: 570px; }
+
+.tag {
+  color: #e6c493;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1.12;
+  margin: 22px 0;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #eee2d5;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--dourado);
+  color: #2b1c13;
+  padding: 15px 30px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #e2bd87;
+  transform: translateY(-3px);
+}
+
+section { padding: 85px 10%; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  color: var(--marrom);
+  margin-bottom: 18px;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.about p {
+  line-height: 1.9;
+  margin-bottom: 18px;
+  color: #66564b;
+}
+
+.products {
+  background: #eee4d7;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.product {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  text-align: left;
+  padding-bottom: 25px;
+  transition: .3s;
+}
+
+.product:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #38251c20;
+}
+
+.product img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.product h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 20px 20px 10px;
+}
+
+.product p {
+  margin: 0 20px 15px;
+  line-height: 1.6;
+  color: #77685d;
+}
+
+.price {
+  margin: 0 20px;
+  color: var(--marrom-claro);
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.differentials {
+  text-align: center;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.feature {
+  padding: 25px;
+}
+
+.feature .emoji {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.feature p {
+  color: #77685d;
+  line-height: 1.7;
+}
+
+.contact {
+  text-align: center;
+  background: var(--marrom);
+  color: white;
+}
+
+.contact .section-title { color: #e6c493; }
+
+.contact p {
+  margin: 15px auto 30px;
+  line-height: 1.7;
+  max-width: 550px;
+  color: #e6d9ce;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #251810;
+  color: #c9b6a5;
+  font-size: 13px;
+}
+
+@media(max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid, .features {
+    grid-template-columns: 1fr;
+  }
+
+  section { padding: 60px 7%; }
+
+  .hero { min-height: 520px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☕ Café Aurora</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Nossa história</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="tag">Café especial • 100% brasileiro</span>
+    <h1>Desperte seus sentidos a cada xícara.</h1>
+    <p>
+      Descubra o verdadeiro sabor do café especial.
+      Grãos selecionados, aroma inesquecível e uma
+      experiência única em cada gole.
+    </p>
+    <a href="#produtos" class="btn">Conheça nossos cafés</a>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <img
+    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
+    alt="Café especial sendo preparado">
+
+  <div>
+    <span class="tag">Nossa essência</span>
+    <h2 class="section-title">Muito mais que café, uma experiência.</h2>
+    <p>
+      O Café Aurora nasceu da paixão por transformar
+      pequenos momentos em experiências extraordinárias.
+    </p>
+    <p>
+      Trabalhamos com grãos cuidadosamente selecionados,
+      valorizando a qualidade, o aroma e o sabor de cada
+      xícara.
+    </p>
+    <p>
+      Nossa missão é levar até você o melhor do café
+      brasileiro, com carinho e qualidade em cada detalhe.
+    </p>
+  </div>
+</section>
+
+<section class="products" id="produtos">
+  <span class="tag">Nosso catálogo</span>
+  <h2 class="section-title">Escolha seu momento favorito</h2>
+  <p>Conheça nossas opções de cafés especiais.</p>
+
+  <div class="product-grid">
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=700&q=80"
+      alt="Café em grãos">
+      <h3>Café Clássico</h3>
+      <p>Equilibrado, aroma marcante e sabor suave.</p>
+      <div class="price">R$ 29,90</div>
+    </article>
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80"
+      alt="Café especial">
+      <h3>Café Gourmet</h3>
+      <p>Uma experiência intensa e sofisticada.</p>
+      <div class="price">R$ 39,90</div>
+    </article>
+
+    <article class="product">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80"
+      alt="Grãos de café">
+      <h3>Café Premium</h3>
+      <p>Grãos selecionados para paladares exigentes.</p>
+      <div class="price">R$ 49,90</div>
+    </article>
+
+  </div>
+</section>
+
+<section class="differentials">
+  <span class="tag">Por que escolher o Aurora?</span>
+  <h2 class="section-title">Qualidade em cada detalhe</h2>
+
+  <div class="features">
+
+    <div class="feature">
+      <div class="emoji">🌱</div>
+      <h3>Grãos selecionados</h3>
+      <p>Selecionamos cuidadosamente nossos grãos para garantir qualidade.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">☕</div>
+      <h3>Sabor especial</h3>
+      <p>Aroma e sabor que tornam cada momento mais especial.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">❤️</div>
+      <h3>Feito com carinho</h3>
+      <p>Paixão pelo café em todas as etapas da experiência.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <span class="tag">Venha conhecer</span>
+  <h2 class="section-title">Seu próximo café favorito está aqui!</h2>
+  <p>
+    Entre em contato e descubra o universo do Café Aurora.
+    Será um prazer fazer parte dos seus melhores momentos.
+  </p>
+  <a class="btn"
+     href="mailto:contato@cafeaurora.com?subject=Quero%20conhecer%20os%20cafes">
+     Fale com a gente
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Café Aurora. Todos os direitos reservados.</p>
+  <p>Desenvolvido com HTML, CSS e JavaScript.</p>
+</footer>
+
+<script>
+  console.log("Landing Page Café Aurora carregada!");
+
+  // Rolagem suave dos links do menu
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(event) {
+      const destino = document.querySelector(this.getAttribute('href'));
+
+      if (destino) {
+        event.preventDefault();
+        destino.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+<address>
+    Endereço: Três Corações - MG, Brasil
+    Telefone: (35) 99999-0000
+</address> 
+
+<section>
+    <h2>Área do Cliente</h2>
+
+    <p>
+        <a href="tabela-de-precos.html" target="_blank">
+            📋 Consultar Tabela de Preços
+        </a>
+    </p>
+
+    <p>
+        <a href="portal-de-pedidos.html" target="_blank">
+            📦 Acessar Portal de Pedidos para Envio
+        </a>
+    </p>
+</section>
+
+<footer>
+    <p>Endereço: Três Corações - MG, Brasil</p>
+    <p>Telefone: (35) 99999-0000</p>
+</footer>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Empresa - Loja Online</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #333;
+}
+
+header {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #205b88;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background: #16834a;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+input, select {
+    padding: 10px;
+    margin: 5px;
+    width: 90%;
+    max-width: 350px;
+}
+
+footer {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.produto {
+    border-bottom: 1px solid #ddd;
+    padding: 12px;
+}
+
+a {
+    color: #1765a0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Minha Empresa</h1>
+    <p>Qualidade, confiança e os melhores preços!</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#precos">Preços</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="#contato">Contato</a>
+</nav>
+
+<section id="inicio">
+    <h2>Bem-vindo à nossa empresa!</h2>
+    <p>
+    Trabalhamos para oferecer produtos de qualidade,
+    atendimento especial e praticidade aos nossos clientes.
+    </p>
+</section>
+
+<section>
+    <h2>Sobre a Empresa</h2>
+    <p>
+    Nossa empresa busca oferecer qualidade, bons preços,
+    compromisso e satisfação para todos os clientes.
+    </p>
+</section>
+
+<section id="produtos">
+    <h2>Nossos Produtos</h2>
+    <input type="text" id="pesquisa"
+    placeholder="Pesquisar produto..." onkeyup="pesquisar()">
+
+    <div class="produto">
+        <h3>Produto 1</h3>
+        <p>R$ 25,00</p>
+        <button onclick="adicionar('Produto 1',25)">
+        Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto">
+        <h3>Produto 2</h3>
+        <p>R$ 40,00</p>
+        <button onclick="adicionar('Produto 2',40)">
+        Adicionar ao carrinho</button>
+    </div>
+
+    <div class="produto">
+        <h3>Produto 3</h3>
+        <p>R$ 55,00</p>
+        <button onclick="adicionar('Produto 3',55)">
+        Adicionar ao carrinho</button>
+    </div>
+</section>
+
+<section id="precos">
+    <h2>Tabela de Preços</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Produto</th>
+            <th>Preço</th>
+        </tr>
+        <tr>
+            <td>Produto 1</td>
+            <td>R$ 25,00</td>
+        </tr>
+        <tr>
+            <td>Produto 2</td>
+            <td>R$ 40,00</td>
+        </tr>
+        <tr>
+            <td>Produto 3</td>
+            <td>R$ 55,00</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Meu Carrinho de Compras</h2>
+    <div id="carrinho">Nenhum produto adicionado.</div>
+    <h3 id="total">Total: R$ 0,00</h3>
+    <button onclick="finalizar()">Finalizar Pedido</button>
+</section>
+
+<section id="pedidos">
+    <h2>Portal de Pedidos</h2>
+
+    <form id="formPedido">
+        <input type="text" id="nome"
+        placeholder="Nome completo" required>
+
+        <input type="tel" id="telefone"
+        placeholder="Telefone" required>
+
+        <input type="text" id="endereco"
+        placeholder="Endereço para entrega" required>
+
+        <input type="text" id="cidade"
+        placeholder="Cidade" value="Três Corações - MG" required>
+
+        <select id="pagamento" required>
+            <option value="">Forma de pagamento</option>
+            <option>Pix</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Dinheiro</option>
+        </select>
+
+        <button type="submit">Enviar Pedido</button>
+    </form>
+</section>
+
+<section>
+    <h2>Entrega e Frete</h2>
+    <p>Consulte as condições de entrega e os valores de frete
+    diretamente com nossa equipe.</p>
+</section>
+
+<section>
+    <h2>Formas de Pagamento</h2>
+    <p>Pix | Cartão de Crédito | Cartão de Débito | Dinheiro</p>
+</section>
+
+<section>
+    <h2>Avaliações dos Clientes</h2>
+    <p>⭐ ⭐ ⭐ ⭐ ⭐</p>
+    <p>Espaço destinado às opiniões e sugestões dos clientes.</p>
+    <textarea id="avaliacao"
+    placeholder="Deixe sua avaliação"></textarea>
+    <button onclick="alert('Avaliação registrada nesta demonstração!')">
+    Enviar avaliação</button>
+</section>
+
+<section id="contato">
+    <h2>Fale Conosco</h2>
+    <p>Endereço: Três Corações - MG, Brasil</p>
+    <p>Telefone fictício: (35) 99999-0000</p>
+
+    <p>
+    <a href="https://www.google.com/maps/search/?api=1&query=Tres+Coracoes+MG"
+    target="_blank">📍 Ver localização no Google Maps</a>
+    </p>
+
+    <p>
+    <a href="https://wa.me/5535999990000"
+    target="_blank">📱 Entrar em contato pelo WhatsApp</a>
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 Minha Empresa - Todos os direitos reservados.</p>
+    <p>Três Corações - MG</p>
+</footer>
+
+<script>
+let carrinho = [];
+
+function adicionar(nome, preco) {
+    carrinho.push({nome, preco});
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho() {
+    let area = document.getElementById("carrinho");
+    let total = 0;
+
+    area.innerHTML = "";
+
+    carrinho.forEach((item, indice) => {
+        total += item.preco;
+        area.innerHTML +=
+        `<p>${item.nome} - R$ ${item.preco.toFixed(2)}
+        <button onclick="remover(${indice})">Remover</button></p>`;
+    });
+
+    if (carrinho.length === 0) {
+        area.innerHTML = "Nenhum produto adicionado.";
+    }
+
+    document.getElementById("total").innerText =
+    "Total: R$ " + total.toFixed(2);
+}
+
+function remover(indice) {
+    carrinho.splice(indice, 1);
+    atualizarCarrinho();
+}
+
+function finalizar() {
+    if (carrinho.length === 0) {
+        alert("Adicione produtos ao carrinho!");
+        return;
+    }
+
+    document.getElementById("pedidos").scrollIntoView();
+}
+
+function pesquisar() {
+    let filtro = document.getElementById("pesquisa")
+    .value.toLowerCase();
+
+    document.querySelectorAll(".produto").forEach(produto => {
+        produto.style.display =
+        produto.innerText.toLowerCase().includes(filtro)
+        ? "block" : "none";
+    });
+}
+
+document.getElementById("formPedido")
+.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (carrinho.length === 0) {
+        alert("Adicione pelo menos um produto ao carrinho.");
+        return;
+    }
+
+    let nome = document.getElementById("nome").value;
+    let telefone = document.getElementById("telefone").value;
+    let endereco = document.getElementById("endereco").value;
+    let cidade = document.getElementById("cidade").value;
+    let pagamento = document.getElementById("pagamento").value;
+
+    let total = carrinho.reduce((soma, item) =>
+        soma + item.preco, 0);
+
+    let mensagem =
+    `NOVO PEDIDO\nCliente: ${nome}\nTelefone: ${telefone}` +
+    `\nEndereço: ${endereco}, ${cidade}` +
+    `\nPagamento: ${pagamento}\n\nProdutos:\n` +
+    carrinho.map(item =>
+        `${item.nome} - R$ ${item.preco.toFixed(2)}`
+    ).join("\n") +
+    `\n\nTotal: R$ ${total.toFixed(2)}`;
+
+    alert("Pedido preparado! Confira os dados antes do envio.");
+
+    let url = "https://wa.me/5535999990000?text=" +
+    encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>

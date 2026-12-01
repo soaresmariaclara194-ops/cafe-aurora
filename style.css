@@ -1,0 +1,63 @@
+/* Animação dos botões */
+.btn {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 8px 20px #0003;
+}
+
+/* Botão comprar */
+.buy-btn {
+  display: block;
+  margin: 15px 20px 0;
+  padding: 12px;
+  background: #38251c;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.buy-btn:hover {
+  background: #c69b60;
+  color: #38251c;
+}
+
+/* WhatsApp flutuante */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #25D366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px #0004;
+  z-index: 999;
+  transition: .3s;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.15);
+}
+
+/* Efeito nos links do menu */
+nav a {
+  transition: .3s;
+}
+
+nav a:hover {
+  color: #c69b60;
+  transform: translateY(-2px);
+}
